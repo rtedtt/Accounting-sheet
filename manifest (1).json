@@ -1,0 +1,35 @@
+{
+  "id": "./index.html",
+  "name": "تسوية عهدة الخلاطة",
+  "short_name": "عهدة الخلاطة",
+  "description": "برنامج محاسبي لإدارة وتصفية تسوية عهدة الخلاطة والمواقع — يعمل بدون إنترنت",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "orientation": "any",
+  "background_color": "#0f2a4a",
+  "theme_color": "#0f2a4a",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20512%20512%27%3E%3Crect%20width=%27512%27%20height=%27512%27%20rx=%2796%27%20fill=%27%230f2a4a%27/%3E%3Cpath%20d=%27M150%20170h212l-30%20150H180z%27%20fill=%27%23f97316%27/%3E%3Cellipse%20cx=%27256%27%20cy=%27170%27%20rx=%27106%27%20ry=%2726%27%20fill=%27%23fb923c%27/%3E%3Crect%20x=%27196%27%20y=%27330%27%20width=%27120%27%20height=%2734%27%20rx=%278%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%27190%27%20cy=%27400%27%20r=%2722%27%20fill=%27%23f97316%27/%3E%3Ccircle%20cx=%27322%27%20cy=%27400%27%20r=%2722%27%20fill=%27%23f97316%27/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20512%20512%27%3E%3Crect%20width=%27512%27%20height=%27512%27%20rx=%2796%27%20fill=%27%230f2a4a%27/%3E%3Cpath%20d=%27M150%20170h212l-30%20150H180z%27%20fill=%27%23f97316%27/%3E%3Cellipse%20cx=%27256%27%20cy=%27170%27%20rx=%27106%27%20ry=%2726%27%20fill=%27%23fb923c%27/%3E%3Crect%20x=%27196%27%20y=%27330%27%20width=%27120%27%20height=%2734%27%20rx=%278%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%27190%27%20cy=%27400%27%20r=%2722%27%20fill=%27%23f97316%27/%3E%3Ccircle%20cx=%27322%27%20cy=%27400%27%20r=%2722%27%20fill=%27%23f97316%27/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20512%20512%27%3E%3Crect%20width=%27512%27%20height=%27512%27%20fill=%27%230f2a4a%27/%3E%3Cpath%20d=%27M150%20170h212l-30%20150H180z%27%20fill=%27%23f97316%27/%3E%3Cellipse%20cx=%27256%27%20cy=%27170%27%20rx=%27106%27%20ry=%2726%27%20fill=%27%23fb923c%27/%3E%3Crect%20x=%27196%27%20y=%27330%27%20width=%27120%27%20height=%2734%27%20rx=%278%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%27190%27%20cy=%27400%27%20r=%2722%27%20fill=%27%23f97316%27/%3E%3Ccircle%20cx=%27322%27%20cy=%27400%27%20r=%2722%27%20fill=%27%23f97316%27/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
