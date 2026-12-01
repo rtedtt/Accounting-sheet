@@ -12,7 +12,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- Tailwind CDN (مكمل فقط: التصميم الأساسي مبني بـ CSS داخلي ليعمل حتى لو لم تتوفر المكتبة) -->
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -135,8 +134,8 @@ main#view{padding:24px;width:100%;max-width:1320px;margin:0 auto;padding-bottom:
 input[type=text],input[type=number],input[type=date],select,.inp{height:42px;border:1px solid var(--bd);border-radius:10px;padding:0 12px;background:#fff;outline:none;min-width:0;transition:.15s;color:var(--tx)}
 input[readonly]{background:#f8fafc;color:var(--mut)}
 input:focus,select:focus,.inp:focus{border-color:var(--or);box-shadow:0 0 0 4px rgba(234,88,12,.12)}
-input[type=checkbox]{width:16px;height:16px;accent-color:var(--or)}
-.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);font-weight:500}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--or);cursor:pointer}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);font-weight:500;cursor:pointer}
 
 /* KPI */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:20px}
@@ -208,13 +207,13 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--or)}
 /* modal */
 .mback{position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:5vh 12px;overflow:auto}
 .modal{background:#fff;border-radius:18px;width:min(640px,100%);box-shadow:var(--sh2);animation:pop .16s ease;border:1px solid rgba(226,232,240,.8)}
-.modal.wide{width:min(920px,100%)}
+.modal.wide{width:min(960px,100%)}
 @keyframes pop{from{transform:translateY(8px) scale(.98);opacity:0}to{transform:none;opacity:1}}
 .mhead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--bd)}
 .mhead b{font-size:16px;color:var(--ink)}
 .x{width:34px;height:34px;border-radius:50%;border:0;background:#f1f5f9;color:var(--mut);display:flex;align-items:center;justify-content:center}
 .x:hover{background:#e2e8f0;color:var(--ink)}
-.mbody{padding:20px;max-height:72vh;overflow:auto}
+.mbody{padding:20px;max-height:74vh;overflow:auto}
 .mfoot{padding:14px 20px;border-top:1px solid var(--bd);display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#f8fafc;border-radius:0 0 18px 18px}
 .fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:600px){.fg{grid-template-columns:1fr}}
@@ -225,6 +224,14 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--or)}
 .qbox>b{display:flex;gap:8px;align-items:center;color:var(--or-h)}
 .warnbox{background:var(--warn-s);color:#78350f;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin-top:14px;font-weight:600;font-size:13px}
 .warnbox:empty{display:none}
+.imp-box{background:#f8fafc;border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.imp-sel{height:36px;border-radius:8px;padding:0 10px;font-size:13px;max-width:230px}
+.imp-card{border:1px solid var(--bd);border-radius:14px;margin-bottom:12px;background:#fff;overflow:hidden}
+.imp-ch{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:11px 14px;background:#f8fafc;border-bottom:1px solid var(--bd)}
+.imp-ch.closed{border-bottom:0}
+.imp-t tr{cursor:pointer}
+.imp-t tr.off td{opacity:.45;background:#f8fafc}
+.imp-t td,.imp-t th{height:40px;padding:4px 10px;font-size:13px}
 .shake{animation:sh .3s}
 @keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #toast{position:fixed;bottom:92px;inset-inline-start:50%;transform:translateX(50%) translateY(10px);display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;z-index:300;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;box-shadow:var(--sh2);font-weight:500}
@@ -336,6 +343,7 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
   <div class="sb-sys">
    <div class="sb-grp" style="padding-top:8px">النظام</div>
    <button class="ni" data-act="archive"><span data-ic="archive"></span><span class="nt">أرشيف التسويات</span></button>
+   <button class="ni" data-act="backup"><span data-ic="save"></span><span class="nt">نسخة احتياطية (حفظ)</span></button>
    <button class="ni" data-act="settings"><span data-ic="settings"></span><span class="nt">الإعدادات</span></button>
    <button class="ni" data-act="installhelp"><span data-ic="help"></span><span class="nt">طريقة التثبيت</span></button>
    <button class="ni pri hide" id="installBtn" data-act="install"><span data-ic="download"></span><span class="nt">تثبيت البرنامج على الجهاز</span></button>
@@ -356,6 +364,9 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
     <div class="more" id="moreWrap">
      <button class="btn icon" data-act="more" title="المزيد"><span data-ic="more"></span></button>
      <div class="menu hide" id="moreMenu">
+      <button data-act="importxls"><span data-ic="upload"></span>استيراد من Excel (اختياري)</button>
+      <button data-act="xlstpl"><span data-ic="sheet"></span>تنزيل نموذج Excel فارغ</button>
+      <hr>
       <button data-act="closeperiod"><span data-ic="lock"></span>إغلاق الفترة والترحيل</button>
       <button data-act="backup"><span data-ic="save"></span>نسخة احتياطية JSON</button>
       <button data-act="restore"><span data-ic="upload"></span>استرجاع نسخة احتياطية</button>
@@ -376,6 +387,7 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 <button id="fab" data-act="calctoggle" title="الآلة الحاسبة (F2)"><span data-ic="calc" data-s="26"></span></button>
 <div id="calc" class="calc hide"></div>
 <input type="file" id="restoreFile" accept=".json,application/json" class="hide">
+<input type="file" id="importXlsFile" accept=".xlsx,.xls,.csv" class="hide">
 
 <script>
 'use strict';
@@ -404,7 +416,7 @@ const METHODS=['نقدي','تحويل إنستاباي','شيك'];
 const DENOMS=[200,100,50,20,10,5,1];
 const PALETTE=['#0f172a','#ea580c','#1e3a8a','#fb923c','#3b82f6','#16a34a','#8b5cf6','#dc2626','#0891b2','#ca8a04','#64748b'];
 
-/* ========================= الأيقونات (SVG خطية بأسلوب Lucide) ========================= */
+/* ========================= الأيقونات ========================= */
 const ICONS={
  dash:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
  wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
@@ -432,7 +444,7 @@ const ICONS={
  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
  help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
  up:'<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',
- down:'<path d="M22 17 13.5 8.5 8.5 13.5 2 7"/><path d="M16 17h6v-6"/>',
+ down:'<path d="M22 17 13.5 8.5 8.5 13.5 2 7"/><path d="M16 7h6v-6"/>',
  percent:'<line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
  zap:'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
  check:'<path d="M20 6 9 17l-5-5"/>',
@@ -447,7 +459,7 @@ const ICONS={
  chart:'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
  list:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>',
  scale:'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
- user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'
+ chev:'<path d="m6 9 6 6 6-6"/>'
 };
 const ic=(n,s)=>'<svg class="i" width="'+(s||18)+'" height="'+(s||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';
 
@@ -472,10 +484,10 @@ function toast(m,type){
  const t=$('#toast');
  t.className='on '+(type==='w'?'w':'ok');
  t.innerHTML=ic(type==='w'?'alert':'check',18)+'<span>'+esc(m)+'</span>';
- clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2800);
+ clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200);
 }
 
-/* ========================= الحالة والتخزين ========================= */
+/* ========================= الحالة والتخزين المحلي الآمن ========================= */
 function defState(){
  const t=today();
  return {v:1,
@@ -501,6 +513,9 @@ let S=load();
 function save(){
  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('تعذر الحفظ: مساحة التخزين ممتلئة، خذ نسخة احتياطية','w');}
  if(C.built)paintCash();
+}
+function snapBackup(reason){
+ try{localStorage.setItem(KEY+'_safe',JSON.stringify({at:new Date().toISOString(),reason:reason,data:S}));}catch(e){}
 }
 
 /* ========================= الحسابات ========================= */
@@ -610,7 +625,7 @@ function treHTML(){
  SHEETS.forEach((s,n)=>{const t=shTotal(S,s.k);ex+='<tr class="'+(t>0?'':'dim')+'"><td class="c">'+(n+1)+'</td><td class="c">'+(t>0?fmtD(lastDate(S,s.k)):'—')+'</td><td class="n">'+fmtN(t)+'</td><td>'+esc(s.n)+'</td><td class="c">'+(t>0?'<span class="chip">'+setNo(S,s.k)+'</span>':'—')+'</td><td class="act"><button class="ib" data-act="nav" data-v="'+s.k+'" title="فتح الكشف">'+ic('go',16)+'</button></td></tr>';});
  ex+='</tbody><tfoot><tr><td colspan="2">إجمالي المنصرف</td><td class="n">'+fmtN(o)+'</td><td colspan="3"></td></tr></tfoot></table></div>';
  return pbarHTML()+
- '<section class="card"><div class="card-h"><h3><span class="ico">'+ic('cash')+'</span>الوارد (العهد المستلمة)</h3><button class="btn pri" data-act="incadd">'+ic('plus')+'إضافة وارد</button></div>'+inc+'</section>'+
+ '<section class="card"><div class="card-h"><h3><span class="ico">'+ic('cash')+'</span>الوارد (العهد المستلمة)</h3><div class="row"><button class="btn" data-act="importsheet" data-k="tre">'+ic('upload')+'استيراد Excel</button><button class="btn pri" data-act="incadd">'+ic('plus')+'إضافة وارد</button></div></div>'+inc+'</section>'+
  '<section class="card"><div class="card-h"><h3><span class="ico">'+ic('down')+'</span>المنصرف (ملخص التسويات — لحظي من الكشوف الـ 11)</h3><button class="btn" data-act="printtre">'+ic('printer')+'طباعة الخزينة</button></div>'+ex+'</section>'+
  '<section class="card"><div class="card-h"><h3><span class="ico">'+ic('scale')+'</span>الرصيد الختامي</h3></div><div class="bal"><div class="b1">إجمالي الوارد<b>'+fmtN(i)+'</b></div><div class="b2">− إجمالي المنصرف<b>'+fmtN(o)+'</b></div><div class="b3">= المتبقي الفعلي بالخزينة<b style="color:'+(r<0?'var(--bad)':'var(--ok)')+'">'+fmtN(r)+' '+esc(S.settings.cur)+'</b></div><div class="b4">نسبة استهلاك العهدة<b>'+p+'%</b></div></div></section>';
 }
@@ -651,12 +666,12 @@ function sheetHTML(k){
  if(k==='mess')tabs='<div class="seg"><button class="'+(messTab==='sheet'?'on':'')+'" data-act="messtab" data-t="sheet">'+ic('file',16)+'كشف الإعاشة</button><button class="'+(messTab==='calc'?'on':'')+'" data-act="messtab" data-t="calc">'+ic('calc',16)+'حاسبة الإعاشة التفصيلية</button></div>';
  let body;
  if(k==='mess'&&messTab==='calc')body=messCalcHTML();
- else body='<div class="toolbar"><button class="btn pri" data-act="add" data-k="'+k+'">'+ic('plus')+'إضافة بند</button><button class="btn" data-act="tpls" data-k="'+k+'">'+ic('zap')+'قوالب سريعة</button><div class="srch">'+ic('search',17)+'<input type="text" id="vFilter" placeholder="فلترة داخل الكشف..." value="'+esc(vFilter)+'"></div><button class="btn" data-act="printsheet" data-k="'+k+'">'+ic('printer')+'طباعة الكشف</button></div><div id="tbl">'+tableHTML(k)+'</div>';
+ else body='<div class="toolbar"><button class="btn pri" data-act="add" data-k="'+k+'">'+ic('plus')+'إضافة بند</button><button class="btn" data-act="tpls" data-k="'+k+'">'+ic('zap')+'قوالب سريعة</button><button class="btn" data-act="importsheet" data-k="'+k+'" title="استيراد بنود من ملف Excel">'+ic('upload')+'استيراد Excel</button><div class="srch">'+ic('search',17)+'<input type="text" id="vFilter" placeholder="فلترة داخل الكشف..." value="'+esc(vFilter)+'"></div><button class="btn" data-act="printsheet" data-k="'+k+'">'+ic('printer')+'طباعة الكشف</button></div><div id="tbl">'+tableHTML(k)+'</div>';
  return '<section class="card"><div class="card-h"><h3><span class="ico">'+ic('file')+'</span>'+esc(s.n)+'</h3></div>'+head+tabs+body+'</section>';
 }
 function tableHTML(k){
  const rows=S.sheets[k];
- if(!rows.length)return '<div class="empty">لا توجد بنود في هذا الكشف — اضغط «إضافة بند» أو استخدم «قوالب سريعة».</div>';
+ if(!rows.length)return '<div class="empty">لا توجد بنود في هذا الكشف — اضغط «إضافة بند» أو «استيراد Excel».</div>';
  const q=vFilter.trim().toLowerCase();
  const list=rows.map((r,i)=>({r:r,i:i})).filter(x=>!q||[x.r.desc,x.r.ref,x.r.notes,x.r.x1,x.r.sub,x.r.method].join(' ').toLowerCase().includes(q));
  const cs=colSpecs(k,true),ai=cs.findIndex(c=>c.t==='n');
@@ -923,7 +938,7 @@ function treasuryPrint(d){
 function doPrint(html){$('#printArea').innerHTML=html;setTimeout(()=>window.print(),80);}
 function printFull(d){let h=treasuryPrint(d);SHEETS.forEach(s=>{if((d.sheets[s.k]||[]).length)h+=sheetPrint(d,s.k);});doPrint(h);}
 
-/* ========================= Excel / نسخ احتياطي ========================= */
+/* ========================= Excel (تصدير واستيراد انتقائي) ========================= */
 function exportExcel(d){
  if(typeof XLSX==='undefined')return toast('مكتبة Excel غير محمّلة — اتصل بالإنترنت مرة واحدة ثم أعد فتح البرنامج','w');
  const wb=XLSX.utils.book_new(),cur=d.settings.cur;
@@ -948,6 +963,325 @@ function exportExcel(d){
  XLSX.writeFile(wb,'تسوية_عهدة_'+d.period.start+'_'+d.period.end+'.xlsx');
  toast('تم تصدير ملف Excel');
 }
+
+function downloadXlsTemplate(){
+ if(typeof XLSX==='undefined')return toast('مكتبة Excel غير محمّلة — اتصل بالإنترنت مرة واحدة ثم أعد فتح البرنامج','w');
+ const wb=XLSX.utils.book_new(),t=fmtD(today());
+ const wsInc=XLSX.utils.aoa_to_sheet([
+  ['الوارد (العهد المستلمة)'],
+  ['م','التاريخ','الوارد','البيان'],
+  [1,t,50000,'عهدة مرحلة / دفعة نقدية (مثال - عدّل أو احذف)']
+ ]);
+ wsInc['!cols']=[{wch:6},{wch:14},{wch:16},{wch:36}];
+ XLSX.utils.book_append_sheet(wb,wsInc,'الوارد');
+ SHEETS.forEach(s=>{
+  const cs=colSpecs(s.k,false);
+  const sample=cs.map(c=>{
+   if(c.t==='i')return 1;
+   if(c.t==='n')return 0;
+   if(c.t==='d')return t;
+   if(c.m)return 'نقدي';
+   if(c.h==='النوع')return s.sub?s.sub[0]:'';
+   if(c.h==='بيان المصروفات')return 'اكتب بيان المصروف هنا';
+   return '';
+  });
+  const w=XLSX.utils.aoa_to_sheet([cs.map(c=>c.h),sample]);
+  w['!cols']=cs.map(c=>({wch:c.t==='i'?6:c.t==='n'||c.t==='d'?14:c.h==='بيان المصروفات'?36:20}));
+  XLSX.utils.book_append_sheet(wb,w,s.n.replace(/[\\\/?*\[\]:]/g,'-').slice(0,31));
+ });
+ wb.Workbook={Views:[{RTL:true}]};
+ XLSX.writeFile(wb,'نموذج_إدخال_عهدة_الخلاطة.xlsx');
+ toast('تم تنزيل نموذج Excel الفارغ');
+}
+
+let xlsTarget=null,xlsImportData=null;
+function parseXlsNum(v){
+ if(typeof v==='number')return Number.isFinite(v)?r2(v):0;
+ if(v==null)return 0;
+ const s=String(v).replace(/[٬,،\s]/g,'').replace(/[^\d.\-]/g,'');
+ const n=parseFloat(s);
+ return Number.isFinite(n)?r2(n):0;
+}
+function parseXlsDate(v,fb){
+ if(!v)return fb||today();
+ if(v instanceof Date&&!isNaN(v))return isoOf(v);
+ if(typeof v==='number'&&v>20000&&v<90000&&typeof XLSX!=='undefined'&&XLSX.SSF){
+  const d=XLSX.SSF.parse_date_code(v);
+  if(d)return d.y+'-'+pad(d.m)+'-'+pad(d.d);
+ }
+ const s=String(v).trim();
+ let m=s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+ if(m)return m[1]+'-'+pad(m[2])+'-'+pad(m[3]);
+ m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+ if(m)return m[3]+'-'+pad(m[2])+'-'+pad(m[1]);
+ return fb||today();
+}
+function normMethod(v){
+ const s=String(v||'').trim();
+ if(!s)return 'نقدي';
+ if(s.includes('انستا')||s.includes('إنستا')||s.includes('تحويل')||s.includes('بنك'))return 'تحويل إنستاباي';
+ if(s.includes('شيك'))return 'شيك';
+ return 'نقدي';
+}
+function matchSheetKey(name){
+ const s=String(name||'').trim();
+ if(!s)return '';
+ if(s.includes('خزينة')||s.includes('إجمالية')||s.includes('وارد'))return 'tre';
+ const exact=SHEETS.find(x=>x.n===s||x.s===s||x.n.slice(0,31)===s);
+ if(exact)return exact.k;
+ const map=[
+  ['إعاشة','mess'],['مرتب','sal'],['سلف','sal'],['بدل','allow'],
+  ['إيجار','rent'],['شقق','rent'],['بوفيه','buf'],['نثرية','petty'],
+  ['مخزن','store'],['ضريب','tax'],['خلاط','mixer'],['مورد','sup'],['موقع','site']
+ ];
+ for(const [kw,k] of map)if(s.includes(kw))return k;
+ return '';
+}
+function parseIncomeFromAOA(aoa){
+ let hIdx=-1,iDate=-1,iAmt=-1,iDesc=-1;
+ for(let r=0;r<Math.min(aoa.length,20);r++){
+  const row=aoa[r].map(c=>String(c||'').trim());
+  const a=row.findIndex(c=>c==='الوارد'||c==='المبلغ'||c==='القيمة');
+  const d=row.findIndex(c=>c.includes('بيان')||c.includes('وصف'));
+  if(a>=0&&(d>=0||row.some(c=>c.includes('تاريخ')))){
+   hIdx=r;iAmt=a;iDesc=d;
+   iDate=row.findIndex(c=>c.includes('تاريخ'));
+   break;
+  }
+ }
+ if(hIdx<0)return [];
+ const out=[];
+ for(let r=hIdx+1;r<aoa.length;r++){
+  const row=aoa[r];
+  if(!row||!row.length)continue;
+  const joined=row.map(c=>String(c||'').trim()).join(' ');
+  if(!joined)continue;
+  if(joined.includes('إجمالي الوارد')||joined.includes('المنصرف'))break;
+  const amt=parseXlsNum(row[iAmt]);
+  const desc=iDesc>=0?String(row[iDesc]||'').trim():'وارد مستورد';
+  if(amt===0||desc.startsWith('إجمالي'))continue;
+  out.push({desc:desc||'وارد مستورد',amount:amt,date:iDate>=0?parseXlsDate(row[iDate],S.period.start):S.period.start,ref:'',method:'نقدي',notes:'',x1:'',sub:''});
+ }
+ return out;
+}
+function parseRowsFromAOA(aoa){
+ let hIdx=-1,cols={};
+ const keys=['بيان','وصف','بند','تفاصيل','قيمة','مبلغ','تكلفة','تاريخ','مورد','مقاول','إذن','مرجع','فاتورة','دفع','سداد','ملاحظ'];
+ for(let r=0;r<Math.min(aoa.length,15);r++){
+  const row=aoa[r].map(c=>String(c||'').trim());
+  const hits=row.filter(c=>c&&keys.some(k=>c.includes(k))).length;
+  if(hits>=2){
+   hIdx=r;
+   row.forEach((h,idx)=>{
+    if(!h)return;
+    if(cols.desc==null&&(h.includes('بيان')||h.includes('وصف')||h.includes('بند')||h.includes('تفاصيل')))cols.desc=idx;
+    else if(cols.amt==null&&(h.includes('قيمة')||h.includes('مبلغ')||h.includes('تكلفة')||h.includes('صافي')||(h.includes('إجمالي')&&!h.includes('رقم'))))cols.amt=idx;
+    else if(cols.date==null&&h.includes('تاريخ'))cols.date=idx;
+    else if(cols.ref==null&&(h.includes('إذن')||h.includes('مرجع')||h.includes('فاتورة')||h.includes('رقم'))&&!h.includes('تسوية')&&h!=='م')cols.ref=idx;
+    else if(cols.method==null&&(h.includes('دفع')||h.includes('سداد')||h.includes('طريقة')))cols.method=idx;
+    else if(cols.x1==null&&(h.includes('مورد')||h.includes('مقاول')||h.includes('سيارة')||h.includes('معدة')||h.includes('نوع الصيانة')))cols.x1=idx;
+    else if(cols.sub==null&&(h==='النوع'||(h.includes('نوع')&&!h.includes('سيارة')&&!h.includes('صيانة'))))cols.sub=idx;
+    else if(cols.notes==null&&h.includes('ملاحظ'))cols.notes=idx;
+   });
+   break;
+  }
+ }
+ if(hIdx<0){
+  cols={desc:0,amt:1,date:2,notes:3};
+  hIdx=-1;
+ }
+ if(cols.amt==null)return [];
+ const out=[];
+ for(let r=hIdx+1;r<aoa.length;r++){
+  const row=aoa[r];
+  if(!row||!row.length)continue;
+  const desc=cols.desc!=null?String(row[cols.desc]||'').trim():'';
+  const x1=cols.x1!=null?String(row[cols.x1]||'').trim():'';
+  const first=String(row[0]||'').trim();
+  if(first.startsWith('إجمالي')||first==='الإجمالي'||desc.startsWith('إجمالي')||desc==='الإجمالي'||desc.startsWith('إجمالي المعروض'))continue;
+  const amt=parseXlsNum(row[cols.amt]);
+  if(amt===0)continue;
+  const finalDesc=desc||(x1?'دفعة — '+x1:'بند مستورد من Excel');
+  if(finalDesc.includes('اكتب بيان المصروف هنا'))continue;
+  out.push({
+   desc:finalDesc,
+   amount:amt,
+   date:cols.date!=null?parseXlsDate(row[cols.date],today()):today(),
+   ref:cols.ref!=null?String(row[cols.ref]||'').trim():'',
+   method:cols.method!=null?normMethod(row[cols.method]):'نقدي',
+   notes:cols.notes!=null?String(row[cols.notes]||'').trim():'',
+   x1:x1,
+   sub:cols.sub!=null?String(row[cols.sub]||'').trim():''
+  });
+ }
+ return out;
+}
+function isDupRow(target,r){
+ if(!target)return false;
+ if(target==='tre'){
+  return S.income.some(x=>r2(x.amount)===r2(r.amount)&&x.date===r.date&&(x.desc===r.desc||!r.desc));
+ }
+ const list=S.sheets[target]||[];
+ return list.some(x=>{
+  if(r.ref&&x.ref&&x.ref===r.ref)return true;
+  return r2(x.amount)===r2(r.amount)&&x.date===r.date&&(x.desc===r.desc||(r.x1&&x.x1===r.x1));
+ });
+}
+function refreshSheetDups(it,resetSel){
+ it.rows.forEach(r=>{
+  r._dup=isDupRow(it.target,r);
+  if(resetSel)r._sel=!r._dup;
+ });
+}
+function handleExcelFile(file){
+ if(typeof XLSX==='undefined')return toast('مكتبة Excel غير محمّلة — اتصل بالإنترنت مرة واحدة ثم أعد فتح البرنامج','w');
+ const rd=new FileReader();
+ rd.onload=()=>{
+  try{
+   const wb=XLSX.read(new Uint8Array(rd.result),{type:'array',cellDates:true});
+   const items=[];
+   let meta=null;
+   wb.SheetNames.forEach((name,idx)=>{
+    const ws=wb.Sheets[name];
+    const aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+    if(!aoa.length)return;
+    if(!meta&&aoa.length>=4){
+     const r2row=aoa[2]||[],r3row=aoa[3]||[];
+     if(String(r2row[0]||'').includes('المشروع')&&r2row[1]){
+      meta={project:String(r2row[1]).trim(),holder:String(r2row[3]||'').trim()};
+      if(String(r3row[0]||'').trim()==='من'&&r3row[1]&&r3row[3]){
+       meta.start=parseXlsDate(r3row[1],'');
+       meta.end=parseXlsDate(r3row[3],'');
+      }
+     }
+    }
+    let key=matchSheetKey(name);
+    if(!key&&wb.SheetNames.length===1&&xlsTarget)key=xlsTarget;
+    else if(!key&&xlsTarget&&idx===0&&!wb.SheetNames.some(n=>matchSheetKey(n)===xlsTarget))key=xlsTarget;
+    const rows=key==='tre'?parseIncomeFromAOA(aoa):parseRowsFromAOA(aoa);
+    const it={name:name,target:key||'',rows:rows,open:rows.length>0};
+    refreshSheetDups(it,true);
+    items.push(it);
+   });
+   xlsImportData={fileName:file.name,items:items,meta:meta,mode:'merge'};
+   openXlsImportModal();
+  }catch(err){
+   console.error(err);
+   toast('تعذر قراءة ملف Excel — تأكد أن الملف سليم وغير محمي بكلمة مرور','w');
+  }
+ };
+ rd.readAsArrayBuffer(file);
+}
+function xlsStats(){
+ let cnt=0,tot=0;
+ if(xlsImportData){
+  xlsImportData.items.forEach(it=>{
+   if(!it.target)return;
+   it.rows.forEach(r=>{if(r._sel){cnt++;tot+=Number(r.amount)||0;}});
+  });
+ }
+ return {cnt:cnt,tot:r2(tot)};
+}
+function openXlsImportModal(){
+ if(!xlsImportData)return;
+ const d=xlsImportData,st=xlsStats();
+ const opts=(sel)=>'<option value="">— تجاهل هذا الشيت —</option>'+
+  '<option value="tre"'+(sel==='tre'?' selected':'')+'>الوارد (الخزينة الإجمالية)</option>'+
+  SHEETS.map(s=>'<option value="'+s.k+'"'+(sel===s.k?' selected':'')+'>'+esc(s.n)+'</option>').join('');
+ let metaH='';
+ if(d.meta&&d.meta.project){
+  metaH='<div style="width:100%;padding-top:8px;border-top:1px dashed var(--bd)"><label class="chk"><input type="checkbox" id="impMeta"> تحديث اسم المشروع ('+esc(d.meta.project)+')'+(d.meta.start?' والفترة ('+fmtD(d.meta.start)+' ← '+fmtD(d.meta.end)+')':'')+' من الملف</label></div>';
+ }
+ let body='<div class="imp-box">'+
+  '<div><div style="font-weight:700;color:var(--ink)">الملف: '+esc(d.fileName)+'</div><div class="sub" id="impSummary">المحدد للإضافة: <b>'+st.cnt+'</b> بند — الإجمالي: <b>'+fmtN(st.tot)+' '+esc(S.settings.cur)+'</b></div></div>'+
+  '<div class="row"><button type="button" class="btn sm" data-act="xlssel" data-m="new">تحديد الجديد فقط</button><button type="button" class="btn sm" data-act="xlssel" data-m="all">تحديد الكل</button><button type="button" class="btn sm" data-act="xlssel" data-m="none">إلغاء الكل</button></div>'+
+  '<label class="fld" style="min-width:230px">طريقة التعامل مع البيانات الحالية<select id="impMode"><option value="merge"'+(d.mode==='merge'?' selected':'')+'>إضافة ودمج المحدد مع شغل المحاسب الحالي</option><option value="replace"'+(d.mode==='replace'?' selected':'')+'>استبدال الكشوف المختارة بالمحدد فقط</option></select></label>'+
+  metaH+'</div>';
+
+ d.items.forEach((it,idx)=>{
+  const activeRows=it.target?it.rows.filter(r=>r._sel):[];
+  const shSum=sum(activeRows);
+  const allChecked=it.rows.length>0&&it.rows.every(r=>r._sel);
+  body+='<div class="imp-card"><div class="imp-ch'+(it.open&&it.rows.length?'':' closed')+'">'+
+   '<div class="row" style="gap:8px"><b>'+esc(it.name)+'</b><span class="chip">'+activeRows.length+' / '+it.rows.length+' محدد</span><span class="chip" style="background:var(--or-s);color:var(--or-h);border-color:#fed7aa">'+fmtN(shSum)+'</span></div>'+
+   '<div class="row" style="gap:8px"><select class="imp-sel" data-idx="'+idx+'">'+opts(it.target)+'</select>'+
+   (it.rows.length?'<button type="button" class="btn sm" data-act="xlstogsh" data-idx="'+idx+'">'+(it.open?'إخفاء البنود':'عرض البنود')+'</button>':'')+
+   '</div></div>';
+  if(it.open&&it.rows.length){
+   body+='<div class="tw" style="border:0;border-radius:0"><table class="t imp-t" style="min-width:520px"><thead><tr>'+
+    '<th style="width:36px"><input type="checkbox" class="imp-all" data-idx="'+idx+'"'+(allChecked?' checked':'')+(it.target?'':' disabled')+'></th>'+
+    '<th>التاريخ</th><th>البيان</th><th>القيمة</th><th>الحالة</th></tr></thead><tbody>';
+   it.rows.forEach((r,rIdx)=>{
+    const dis=!it.target;
+    const label=(r.x1?r.x1+' — ':'')+r.desc+(r.ref?' ('+r.ref+')':'');
+    body+='<tr class="'+(r._sel&&!dis?'':'off')+'" data-act="xlstogrow" data-idx="'+idx+'" data-r="'+rIdx+'">'+
+     '<td><input type="checkbox" class="imp-row" data-idx="'+idx+'" data-r="'+rIdx+'"'+(r._sel&&!dis?' checked':'')+(dis?' disabled':'')+'></td>'+
+     '<td class="c">'+fmtD(r.date)+'</td>'+
+     '<td>'+esc(label)+'</td>'+
+     '<td class="n">'+fmtN(r.amount)+'</td>'+
+     '<td class="c">'+(r._dup?'<span class="pill a" title="يوجد بند مطابق مسجل على الجهاز">موجود مسبقاً</span>':'<span class="pill g">جديد</span>')+'</td></tr>';
+   });
+   body+='</tbody></table></div>';
+  }
+  body+='</div>';
+ });
+
+ if(!d.items.some(x=>x.rows.length)){
+  body+='<div class="warnbox">لم يتم العثور على صفوف تحتوي على قيم مالية في هذا الملف. تأكد من وجود عمود «القيمة» أو «المبلغ» وعمود «البيان».</div>';
+ }
+ const foot='<button class="btn pri" data-act="xlsconfirm">'+ic('check')+'إضافة البنود المحددة ('+st.cnt+')</button><button class="btn" data-act="xlstpl">'+ic('sheet')+'تنزيل نموذج Excel فارغ</button><button class="btn" data-act="mclose">إلغاء</button>';
+ openModal('مراجعة واختيار البنود من Excel',body,foot,'wide');
+}
+function confirmXlsImport(){
+ if(!xlsImportData)return;
+ const mode=$('#impMode')?$('#impMode').value:'merge';
+ const active=xlsImportData.items.filter(it=>it.target&&it.rows.some(r=>r._sel));
+ if(!active.length)return toast('حدد بنداً واحداً على الأقل لإضافته','w');
+ if(mode==='replace'){
+  if(!confirm('تنبيه: سيتم استبدال البيانات الحالية في الكشوف المختارة بالبنود المحددة فقط (سيتم حفظ لقطة أمان محلية تلقائياً). متابعة؟'))return;
+  snapBackup('before_xls_replace');
+  const targets=[...new Set(active.map(x=>x.target))];
+  targets.forEach(t=>{
+   if(t==='tre')S.income=[];
+   else if(S.sheets[t]){S.sheets[t]=[];if(t==='mess')S.messCalc={};}
+  });
+ }
+ let addedCount=0,addedSum=0,lastSheet=null;
+ active.forEach(it=>{
+  const chosen=it.rows.filter(r=>r._sel);
+  if(it.target==='tre'){
+   chosen.forEach(r=>{
+    S.income.push({id:uid(),date:r.date,amount:r.amount,desc:r.desc});
+    addedCount++;addedSum+=r.amount;
+   });
+   if(!lastSheet)lastSheet='tre';
+  }else if(S.sheets[it.target]){
+   const sh=SH(it.target);
+   chosen.forEach(r=>{
+    const rec={id:uid(),desc:r.desc,amount:r.amount,date:r.date,ref:r.ref||'',method:r.method||'نقدي',notes:r.notes||'',x1:r.x1||'',sub:r.sub||''};
+    if(sh.x1req&&!rec.x1)rec.x1=rec.desc;
+    if(sh.sub&&!rec.sub)rec.sub=sh.sub[0];
+    S.sheets[it.target].push(rec);
+    addedCount++;addedSum+=r.amount;
+   });
+   lastSheet=it.target;
+  }
+ });
+ const impMeta=$('#impMeta');
+ if(impMeta&&impMeta.checked&&xlsImportData.meta){
+  const m=xlsImportData.meta;
+  if(m.project){S.settings.project=m.project;if(!S.settings.projects.includes(m.project))S.settings.projects.push(m.project);}
+  if(m.holder)S.settings.holder=m.holder;
+  if(m.start)S.period.start=m.start;
+  if(m.end)S.period.end=m.end;
+ }
+ save();closeModal();
+ if(active.length===1&&lastSheet)view=lastSheet;
+ render();
+ toast('تم إضافة '+addedCount+' بند بإجمالي '+fmtN(addedSum)+' '+S.settings.cur);
+ xlsImportData=null;xlsTarget=null;
+}
+
 function download(name,text,type){
  const b=new Blob([text],{type:type||'application/json'}),a=document.createElement('a');
  a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
@@ -958,6 +1292,7 @@ function download(name,text,type){
 function resetPeriodData(){S.income=[];S.sheets=defState().sheets;S.messCalc={};S.cash={};$$('.cashin').forEach(i=>i.value='');}
 function loadDemo(){
  if(!confirm('سيتم استبدال بيانات الفترة الحالية ببيانات تجريبية (12/11/2026 إلى 18/11/2026). متابعة؟'))return;
+ snapBackup('before_demo');
  const st='2026-11-12',en='2026-11-18';
  resetPeriodData();
  S.period=Object.assign(S.period,{start:st,end:en,auto:true,title:''});
@@ -990,6 +1325,7 @@ function loadDemo(){
 }
 function newPeriod(){
  if(!confirm('سيتم مسح كل وارد ومنصرف الفترة الحالية وبدء فترة فارغة (يُنصح بأخذ نسخة احتياطية أو إغلاق الفترة أولاً). متابعة؟'))return;
+ snapBackup('before_new_period');
  resetPeriodData();const t=today();S.period=Object.assign(S.period,{start:t,end:addDays(t,6),auto:true,title:''});
  save();render();toast('تم بدء فترة جديدة فارغة');
 }
@@ -997,6 +1333,7 @@ function closePeriod(){
  const r=remain(S),no=S.period.no;
  if(!inTotal(S)&&!outTotal(S))return toast('لا توجد حركة لإغلاقها','w');
  if(!confirm('سيتم حفظ التسوية الحالية (رقم '+no+') في الأرشيف وفتح فترة جديدة برصيد افتتاحي (عهدة مرحلة) = '+fmtN(r)+' '+S.settings.cur+'. متابعة؟'))return;
+ snapBackup('before_close_period');
  S.archive.push({id:uid(),closedAt:new Date().toISOString(),data:clone({settings:S.settings,period:S.period,income:S.income,sheets:S.sheets,messCalc:S.messCalc})});
  const ns=addDays(S.period.end,1);
  resetPeriodData();
@@ -1084,7 +1421,7 @@ function setPeriod(st,en){
  if(S.messCalc._date&&(S.messCalc._date<st||S.messCalc._date>en)){S.messCalc._date=en;syncMess();}
  save();render();
 }
-function weekRange(){ // أسبوع العمل المصري: من السبت إلى الجمعة
+function weekRange(){
  const t=today(),dow=parseD(t).getDay(),back=(dow+1)%7;
  const st=addDays(t,-back);return [st,addDays(st,6)];
 }
@@ -1145,6 +1482,36 @@ document.addEventListener('click',e=>{
   case 'printtre':doPrint(treasuryPrint(S));break;
   case 'printsearch':printSearch();break;
   case 'excel':exportExcel(S);break;
+  case 'importxls':xlsTarget=null;$('#importXlsFile').click();break;
+  case 'importsheet':xlsTarget=k;$('#importXlsFile').click();break;
+  case 'xlssel':{
+   if(!xlsImportData)break;
+   const m=b.dataset.m;
+   xlsImportData.items.forEach(it=>{
+    if(!it.target)return;
+    it.rows.forEach(r=>{r._sel=m==='all'?true:m==='new'?!r._dup:false;});
+   });
+   openXlsImportModal();
+   break;
+  }
+  case 'xlstogsh':{
+   if(!xlsImportData)break;
+   const it=xlsImportData.items[Number(b.dataset.idx)];
+   if(it){it.open=!it.open;openXlsImportModal();}
+   break;
+  }
+  case 'xlstogrow':{
+   if(!xlsImportData||e.target.matches('input[type=checkbox]'))break;
+   const it=xlsImportData.items[Number(b.dataset.idx)];
+   if(it&&it.target&&it.rows[Number(b.dataset.r)]){
+    const r=it.rows[Number(b.dataset.r)];
+    r._sel=!r._sel;
+    openXlsImportModal();
+   }
+   break;
+  }
+  case 'xlsconfirm':confirmXlsImport();break;
+  case 'xlstpl':downloadXlsTemplate();break;
   case 'backup':download('نسخة_احتياطية_عهدة_الخلاطة_'+today()+'.json',JSON.stringify(S));toast('تم تنزيل النسخة الاحتياطية');break;
   case 'restore':$('#restoreFile').click();break;
   case 'archive':openArchive();break;
@@ -1168,8 +1535,26 @@ document.addEventListener('change',e=>{
  else if(t.id==='restoreFile'){
   const f=t.files[0];if(!f)return;
   const rd=new FileReader();
-  rd.onload=()=>{try{const j=JSON.parse(rd.result);if(!j||!j.sheets||!j.income)throw 0;if(confirm('سيتم استبدال كل البيانات الحالية بالنسخة المختارة. متابعة؟')){S=norm(j);save();$$('.cashin').forEach(i=>i.value=S.cash[i.dataset.d]||'');render();toast('تم استرجاع النسخة');}}catch(x){toast('ملف غير صالح','w');}t.value='';};
+  rd.onload=()=>{try{const j=JSON.parse(rd.result);if(!j||!j.sheets||!j.income)throw 0;if(confirm('سيتم استبدال كل البيانات الحالية بالنسخة المختارة (مع حفظ لقطة أمان محلية). متابعة؟')){snapBackup('before_restore');S=norm(j);save();$$('.cashin').forEach(i=>i.value=S.cash[i.dataset.d]||'');render();toast('تم استرجاع النسخة بنجاح');}}catch(x){toast('ملف غير صالح','w');}t.value='';};
   rd.readAsText(f);
+ }
+ else if(t.id==='importXlsFile'){
+  const f=t.files[0];if(!f)return;
+  handleExcelFile(f);
+  t.value='';
+ }
+ else if(t.id==='impMode'&&xlsImportData){xlsImportData.mode=t.value;}
+ else if(t.matches('.imp-sel')&&xlsImportData){
+  const it=xlsImportData.items[Number(t.dataset.idx)];
+  if(it){it.target=t.value;refreshSheetDups(it,true);openXlsImportModal();}
+ }
+ else if(t.matches('.imp-all')&&xlsImportData){
+  const it=xlsImportData.items[Number(t.dataset.idx)];
+  if(it&&it.target){it.rows.forEach(r=>r._sel=t.checked);openXlsImportModal();}
+ }
+ else if(t.matches('.imp-row')&&xlsImportData){
+  const it=xlsImportData.items[Number(t.dataset.idx)];
+  if(it&&it.target&&it.rows[Number(t.dataset.r)]){it.rows[Number(t.dataset.r)]._sel=t.checked;openXlsImportModal();}
  }
  else if(t.matches('#f_date,#f_amount,#f_ref'))showWarn(warnsFor(formRec()));
 });
