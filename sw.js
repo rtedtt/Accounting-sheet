@@ -1,8 +1,7 @@
-const CACHE = 'mixer-custody-v3';
+const CACHE = 'mixer-custody-v12';
 const CORE_ASSETS = [
   './',
-  './index.html',
-  './manifest.json'
+  './index.html'
 ];
 const CDN_ASSETS = [
   'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js',
@@ -13,6 +12,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE).then(async cache => {
       await cache.addAll(CORE_ASSETS);
+      try { await cache.add('./manifest.json'); } catch (e) {}
       await Promise.allSettled(
         CDN_ASSETS.map(url =>
           fetch(url, { mode: 'cors' })
