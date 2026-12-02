@@ -1,4 +1,4 @@
-const CACHE = 'mixer-custody-v12';
+const CACHE = 'mixer-custody-v13';
 const CORE_ASSETS = [
   './',
   './index.html'
@@ -23,6 +23,8 @@ self.addEventListener('install', event => {
     }).then(() => self.skipWaiting())
   );
 });
+
+self.addEventListener('message', e => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
 
 self.addEventListener('activate', event => {
   event.waitUntil(

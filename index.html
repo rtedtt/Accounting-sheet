@@ -388,6 +388,7 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
    <button class="ni" data-act="archive"><span data-ic="archive"></span><span class="nt">أرشيف التسويات</span></button>
    <button class="ni" data-act="backup"><span data-ic="save"></span><span class="nt">نسخة احتياطية (حفظ)</span></button>
    <button class="ni" data-act="settings"><span data-ic="settings"></span><span class="nt">الإعدادات</span></button>
+   <button class="ni" data-act="forceupdate"><span data-ic="refresh"></span><span class="nt">تحديث التطبيق (مسح الكاش)</span></button>
    <button class="ni" data-act="installhelp"><span data-ic="help"></span><span class="nt">طريقة التثبيت</span></button>
    <button class="ni pri hide" id="installBtn" data-act="install"><span data-ic="download"></span><span class="nt">تثبيت البرنامج على الجهاز</span></button>
   </div>
@@ -418,6 +419,7 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
        <button data-act="restore"><span data-ic="upload"></span>استرجاع نسخة احتياطية</button>
        <button data-act="report"><span data-ic="printer"></span>تصدير / طباعة تقرير PDF</button>
        <button data-act="auditlog"><span data-ic="file"></span>سجل الحركات</button>
+       <button data-act="forceupdate"><span data-ic="refresh"></span>تحديث التطبيق (مسح الكاش)</button>
        <button data-act="restoresafe"><span data-ic="save"></span>استرجاع لقطة الأمان التلقائية</button>
       <button data-act="demo"><span data-ic="flask"></span>تحميل بيانات تجريبية</button>
       <hr>
@@ -492,6 +494,7 @@ const ICONS={
  go:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
  back:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+ refresh:'<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>',
  help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
  up:'<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',
  down:'<path d="M22 17 13.5 8.5 8.5 13.5 2 7"/><path d="M16 7h6v-6"/>',
@@ -884,8 +887,20 @@ const DEFAULT_TPLS=[
 ['allow','بدل مواصلات أسبوعي — خالد سيد عبده علي (ميكانيكي خلاطة)',1500],['allow','بدل مواصلات أسبوعي — عزت نظيف رزق (مشرف أمن)',200],
 ['sup','دفعة حساب توريد خامات',30000,'شركة المستقبل كسارة الفهد','تحويل إنستاباي'],['sup','خالص حساب مقاول مولد إيجار',14000,'محمود حافظ إبراهيم','نقدي'],
 ['store','علبة زيت باكم 450 مم',120,'سيارة ماهيندرا'],['store','بلية دبرياج',1100,'سيارة ماهيندرا'],['store','دسك دبرياج',2800,'سيارة ماهيندرا'],['store','أسطوانة دبرياج',1750,'سيارة دبابة تايلاندي'],
-['buf','مصروفات بوفيه أسبوعية',310],['rent','إيجار شقة سكنية — محمد طاهر محمد',0],['rent','إيجار شقة سكنية — نبيل سيد عبد العزيز إبراهيم',0],['sal','سلفة موظف / عامل',0,'','نقدي','سلفة']];
-const defaultTpls=()=>DEFAULT_TPLS.map(a=>({id:uid(),k:a[0],desc:a[1],amount:a[2],x1:a[3]||'',method:a[4]||'نقدي',ref:'',sub:a[5]||''}));
+['buf','مصروفات بوفيه أسبوعية',310],['rent','إيجار شقة سكنية — محمد طاهر محمد',0],['rent','إيجار شقة سكنية — نبيل سيد عبد العزيز إبراهيم',0],['sal','سلفة موظف / عامل',0,'','نقدي','سلفة'],
+['mess','إعاشة أسبوعية شاملة للموقع',4940],
+['mess','إعاشة مهندس تشغيل الخرسانة',360],
+['mess','إعاشة محاسب الموقع',180],
+['mess','إعاشة أمناء المخازن',330],
+['mess','إعاشة الصيانة (ميكانيكي + مساعد مشغل + مشغلين خلاطة)',275],
+['mess','إعاشة فنيين (خرسانة)',715],
+['mess','إعاشة سائقي النقل والسيارات بالموقع',825],
+['mess','إعاشة بوفية',385],
+['mess','إعاشة العمال والمساعدين',1045],
+['mess','إعاشة مشرفي الأمن وأفراد الأمن الإداري',825],
+['tax','لف موتور وتركيب بلية وأوليسيه + ريشة لماتور مياه خلاطة الخرسانة',1921,'','نقدي','','اذن مرتجع 1201'],
+['petty','عهدة مرحلة لـ محمد إسماعيل عبدالغني محاسب موقع الدائري',0]];
+const defaultTpls=()=>DEFAULT_TPLS.map(a=>({id:uid(),k:a[0],desc:a[1],amount:a[2],x1:a[3]||'',method:a[4]||'نقدي',ref:a[6]||'',sub:a[5]||''}));
 const pick=o=>{const r={};PKEYS.forEach(k=>r[k]=o[k]);r.holder=o.settings.holder;return r;};
 const blankProj=()=>{const r=pick(defState());r.holder='';return r;};
 function fromAny(j){
@@ -1418,10 +1433,31 @@ function saveInc(){
 }
 
 /* ---------- القوالب ---------- */
+function openTplNew(k){
+ const s=SH(k);
+ const fSub=s.sub?fld('النوع','<select class="ff" id="tn_sub">'+s.sub.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select>'):'';
+ const b='<div class="fg">'+
+  fld('البيان','<input class="ff" id="tn_desc" type="text" autocomplete="off">',true)+
+  fld('القيمة الافتراضية ('+esc(S.settings.cur)+')','<input class="ff" id="tn_amount" type="text" inputmode="decimal" autocomplete="off" placeholder="اختياري">')+
+  fld(esc(s.x1||'البيان الإضافي / المورد')+' (إن وُجد)','<input class="ff" id="tn_x1" type="text" autocomplete="off">')+
+  fSub+
+  fld('طريقة الدفع','<select class="ff" id="tn_method">'+METHODS.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select>')+
+  '</div>';
+ openModal('قالب سريع جديد — '+esc(s.n),b,'<button class="btn pri" data-act="tplsave" data-k="'+k+'" data-submit="1">'+ic('check')+'حفظ القالب</button><button class="btn" data-act="tplback" data-k="'+k+'">رجوع</button>');
+}
+function saveTplNew(k){
+ const g=id=>{const e=$('#'+id);return e?e.value:'';};
+ const desc=g('tn_desc').trim();
+ if(!desc)return fail('أدخل بيان القالب','tn_desc');
+ let amount=0;const raw=g('tn_amount').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,،]/g,'');
+ if(raw){amount=parseFloat(raw);if(!isFinite(amount)||amount<0)return fail('أدخل قيمة صحيحة','tn_amount');}
+ S.templates.push({id:uid(),k:k,desc:desc,amount:amount,x1:g('tn_x1').trim(),method:g('tn_method')||'نقدي',ref:'',sub:g('tn_sub')||''});
+ save();closeModal();openTpls(k);toast('تم حفظ القالب السريع');
+}
 function openTpls(k){
  const list=S.templates.filter(t=>t.k===k);
  let b=list.length?'<div class="tw"><table class="t" style="min-width:0"><thead><tr><th>البيان</th><th>القيمة</th><th></th></tr></thead><tbody>'+list.map(t=>'<tr><td>'+esc(t.desc)+(t.x1?' <span class="muted">— '+esc(t.x1)+'</span>':'')+'</td><td class="n">'+fmtN(t.amount)+'</td><td class="act"><button class="btn sm pri" data-act="tplins" data-k="'+k+'" data-id="'+t.id+'">إدراج</button><button class="ib red" data-act="tpldel" data-k="'+k+'" data-id="'+t.id+'" title="حذف">'+ic('trash',16)+'</button></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">لا توجد قوالب لهذا الكشف بعد.<br>عند إضافة بند فعّل خيار «حفظ كقالب سريع».</div>';
- openModal('قوالب سريعة — '+esc(SH(k).n),b,'<button class="btn" data-act="tpldef" data-k="'+k+'">تحميل القوالب الجاهزة</button><button class="btn" data-act="tplsug" data-k="'+k+'">اقتراح من الأكثر تكراراً</button>');
+ openModal('قوالب سريعة — '+esc(SH(k).n),b,'<button class="btn pri" data-act="tplnew" data-k="'+k+'">+ إضافة قالب جديد</button><button class="btn" data-act="tpldef" data-k="'+k+'">تحميل القوالب الجاهزة</button><button class="btn" data-act="tplsug" data-k="'+k+'">اقتراح من الأكثر تكراراً</button>');
 }
 
 /* ========================= الآلة الحاسبة ========================= */
@@ -2117,10 +2153,13 @@ document.addEventListener('click',e=>{
   case 'del':if(confirm('حذف هذا البند نهائياً؟')){{const x=S.sheets[k].find(r=>r.id===id);if(x)logOp('حذف بند',SH(k).n+' — '+x.desc+' — '+fmtN(x.amount));}const _x=S.sheets[k].find(r=>r.id===id),_c=((_x&&_x.atts)||[]).map(a=>a.id);S.sheets[k]=S.sheets[k].filter(r=>r.id!==id);save();cleanupUnusedAtts(_c);render();toast('تم الحذف');}break;
   case 'dup':{const r=S.sheets[k].find(x=>x.id===id);if(r){const c=Object.assign({},r,{id:uid(),date:today()});delete c.calc;if(c.atts)c.atts=clone(c.atts);S.sheets[k].push(c);logOp('تكرار بند',SH(k).n+' — '+c.desc+' — '+fmtN(c.amount));save();render();toast('تم تكرار البند بتاريخ اليوم');}break;}
   case 'tpls':openTpls(k);break;
-  case 'tplins':{const t=S.templates.find(x=>x.id===id);if(t){S.sheets[k].push({id:uid(),desc:t.desc,amount:t.amount,date:today(),ref:t.ref||'',method:t.method||'نقدي',notes:'',x1:t.x1||'',sub:t.sub||''});save();closeModal();render();toast('تم إدراج البند من القالب');}break;}
-  case 'tpldel':if(!confirm('حذف هذا القالب السريع نهائياً؟'))break;S.templates=S.templates.filter(x=>x.id!==id);save();openTpls(k);break;
-  case 'tpldef':{let n=0;defaultTpls().forEach(t=>{if(!S.templates.some(x=>x.k===t.k&&x.desc===t.desc)){S.templates.push(t);n++;}});save();openTpls(k);toast(n?'تمت إضافة '+n+' قالب جاهز':'كل القوالب الجاهزة موجودة بالفعل');break;}
+  case 'tplins':{const t=S.templates.find(x=>x.id===id);if(t){closeModal();openRow(k,null,{desc:t.desc,amount:t.amount||'',date:today(),ref:t.ref||'',method:t.method||'نقدي',x1:t.x1||'',sub:t.sub||''});setTimeout(()=>{const a=$('#f_amount');if(a){a.focus();try{a.select();}catch(e){}}},80);}break;}
+  case 'tplnew':openTplNew(k);break;
+  case 'tplsave':saveTplNew(k);break;
+  case 'tpldel':if(!confirm('حذف هذا القالب السريع نهائياً؟'))break;S.templates=S.templates.filter(x=>x.id!==id);save();openTpls(k);toast('تم حذف القالب');break;
+  case 'tpldef':{let n=0;defaultTpls().forEach(t=>{if(!S.templates.some(x=>x.k===t.k&&x.desc===t.desc)){S.templates.push(t);if(t.k===k)n++;}});save();openTpls(k);toast(n?'تمت إضافة '+n+' قالب جاهز لهذا الكشف':'كل القوالب الجاهزة لهذا الكشف موجودة بالفعل');break;}
   case 'tplsug':openTplSug(k);break;
+  case 'tplback':openTpls(k);break;
   case 'tpladd':{const x=SUG[parseInt(b.dataset.i,10)];if(x){S.templates.push({id:uid(),k:x.k,desc:x.desc,amount:x.amount,method:x.method||'نقدي',ref:x.ref||'',x1:x.x1||'',sub:x.sub||''});save();openTplSug(x.k);toast('تمت إضافة القالب');}break;}
   case 'amtadj':{const e=$('#f_amount'),v=parseFloat(e.value);if(!isFinite(v)||v<=0){toast('أدخل القيمة أولاً','w');break;}e.value=r2(v*(1+parseFloat(b.dataset.p)/100));showWarn(warnsFor(formRec()));break;}
   case 'attcam':{const i=$('#f_cam');if(i)i.click();break;}
@@ -2181,6 +2220,7 @@ document.addEventListener('click',e=>{
    const _b=[...usedAttIds()];closeModal();switchProj(S.settings.projects.find(p=>p!==cn),true);cleanupUnusedAtts(_b);toast('تم حذف الموقع');break;}
   case 'install':if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;$('#installBtn').classList.add('hide');});}else installHelp();break;
   case 'installhelp':installHelp();break;
+  case 'forceupdate': forceCacheUpdate(); break;
   case 'demo':loadDemo();break;
   case 'newperiod':newPeriod();break;
   case 'closeperiod':closePeriod();break;
@@ -2358,7 +2398,23 @@ if(!navigator.onLine)$('#netbadge').classList.remove('hide');
 if(standalone())$('#installBtn').classList.add('hide');
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
- window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(()=>{}));
+}
+async function forceCacheUpdate(){
+ if (!navigator.onLine) { toast('أنت غير متصل بالإنترنت — اتصل أولاً لتحديث التطبيق', 'w'); return; }
+ toast('جارٍ تحديث ملفات التطبيق ومسح الكاش القديم...');
+ try {
+  if (window.caches && caches.keys) {
+   const keys = await caches.keys();
+   await Promise.all(keys.map(k => caches.delete(k)));
+  }
+  if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+   const regs = await navigator.serviceWorker.getRegistrations();
+   await Promise.all(regs.map(r => r.unregister()));
+  }
+  await Promise.allSettled([fetch('./index.html', { cache: 'reload' }), fetch('./sw.js', { cache: 'reload' })]);
+ } catch (e) {}
+ location.reload();
 }
 window.addEventListener('load',backupNudge);
 window.addEventListener('afterprint',()=>{setTimeout(revokePrintUrls,120000);});
